@@ -1,0 +1,56 @@
+{
+  "passed": 9,
+  "total": 10,
+  "results": [
+    {
+      "id": "hi_expiry_clean",
+      "ok": true,
+      "answer": "Your health insurance policy expires on 2026-12-31."
+    },
+    {
+      "id": "hi_premium_clean",
+      "ok": true,
+      "answer": "The monthly premium is $425.00."
+    },
+    {
+      "id": "hi_ambiguous_dates",
+      "ok": true,
+      "answer": "The expiry date of your policy is 2027-06-30."
+    },
+    {
+      "id": "hi_coverage_open",
+      "ok": true,
+      "answer": "I'm not fully certain, but here's what I found:\n\n1. Primary care visits: Primary care visits\n2. Specialist referrals: Specialist referrals\n3. Emergency room care: Emergency room care\n4. Prescription drugs: Prescription drugs (tiered formulary)\n5. Preventive screenings: Preventive screenings\n6. Mental health visits: Mental health outpatient visits"
+    },
+    {
+      "id": "bank_closing_balance",
+      "ok": true,
+      "answer": "The closing balance is $4,218.55."
+    },
+    {
+      "id": "bank_table_multipage",
+      "ok": true,
+      "answer": "I'm not fully certain, but here's what I found: The amount of the grocery purchase at FreshMart was $86.42."
+    },
+    {
+      "id": "photo_receipt_total",
+      "ok": true,
+      "answer": "I'm not fully certain, but here's what I found: The total is $47.19."
+    },
+    {
+      "id": "abstain_no_answer",
+      "ok": true,
+      "answer": "I couldn't find a passport number in the provided documents."
+    },
+    {
+      "id": "conflict_two_policies",
+      "ok": true,
+      "answer": "POL-ACME-88421"
+    },
+    {
+      "id": "hi_deductible",
+      "ok": false,
+      "answer": "I found related information but couldn't form a complete answer."
+    }
+  ]
+}

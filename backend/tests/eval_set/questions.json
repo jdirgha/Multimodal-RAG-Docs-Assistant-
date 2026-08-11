@@ -1,0 +1,93 @@
+[
+  {
+    "id": "hi_expiry_clean",
+    "question": "When does my health insurance policy expire?",
+    "document_fixtures": ["health_insurance_acme.md"],
+    "expected_answer_contains": ["2026-12-31"],
+    "expected_citation_page": 1,
+    "expected_confidence_tier": "high",
+    "notes": "Direct field lookup — clean document"
+  },
+  {
+    "id": "hi_premium_clean",
+    "question": "What is my monthly premium?",
+    "document_fixtures": ["health_insurance_acme.md"],
+    "expected_answer_contains": ["425.00", "425"],
+    "expected_citation_page": 1,
+    "expected_confidence_tier": "high",
+    "notes": "Direct field lookup — amount"
+  },
+  {
+    "id": "hi_ambiguous_dates",
+    "question": "What is the expiry date of my policy?",
+    "document_fixtures": ["health_insurance_ambiguous_dates.md"],
+    "expected_answer_contains": ["2027-06-30"],
+    "expected_citation_page": 1,
+    "expected_confidence_tier": "medium",
+    "notes": "Ambiguous: renewal date vs expiry date both present — should prefer expiry"
+  },
+  {
+    "id": "hi_coverage_open",
+    "question": "What's included in my plan?",
+    "document_fixtures": ["health_insurance_acme.md"],
+    "expected_answer_contains": ["primary care", "emergency", "prescription"],
+    "expected_citation_page": 2,
+    "expected_confidence_tier": "medium",
+    "notes": "Open-ended coverage question"
+  },
+  {
+    "id": "bank_closing_balance",
+    "question": "What is my closing balance?",
+    "document_fixtures": ["bank_statement_firstnational.md"],
+    "expected_answer_contains": ["4,218.55", "4218.55"],
+    "expected_citation_page": 1,
+    "expected_confidence_tier": "high",
+    "notes": "Direct field lookup — bank statement"
+  },
+  {
+    "id": "bank_table_multipage",
+    "question": "What was the amount of the grocery purchase at FreshMart?",
+    "document_fixtures": ["bank_statement_multipage_table.md"],
+    "expected_answer_contains": ["86.42"],
+    "expected_citation_page": 2,
+    "expected_confidence_tier": "medium",
+    "notes": "Multi-page table spanning a page break"
+  },
+  {
+    "id": "photo_receipt_total",
+    "question": "What is the total on this receipt?",
+    "document_fixtures": ["receipt_photographed.md"],
+    "expected_answer_contains": ["47.19"],
+    "expected_citation_page": 1,
+    "expected_confidence_tier": "medium",
+    "notes": "Blurry/photographed document simulation (OCR-style noisy text)"
+  },
+  {
+    "id": "abstain_no_answer",
+    "question": "What is my passport number?",
+    "document_fixtures": ["health_insurance_acme.md"],
+    "expected_answer_contains": ["not found"],
+    "expected_citation_page": null,
+    "expected_confidence_tier": "low",
+    "notes": "Must trigger abstention — answer not in documents"
+  },
+  {
+    "id": "conflict_two_policies",
+    "question": "What is my health insurance policy number?",
+    "document_fixtures": ["health_insurance_acme.md", "health_insurance_old_policy.md"],
+    "expected_answer_contains": ["POL"],
+    "expected_citation_page": 1,
+    "expected_confidence_tier": "medium",
+    "notes": "Two conflicting documents of the same type — system should flag conflict",
+    "expect_version_conflict": true
+  },
+  {
+    "id": "hi_deductible",
+    "question": "What is my deductible?",
+    "document_fixtures": ["health_insurance_acme.md"],
+    "expected_answer_contains": ["1500", "1,500"],
+    "expected_citation_page": 1,
+    "expected_confidence_tier": "high",
+    "notes": "Direct field lookup"
+  }
+]

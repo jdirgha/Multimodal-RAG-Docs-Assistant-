@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f3f7f4;
+  --foreground: #14201c;
+  --muted: #5c6d66;
+  --border: #cfdad3;
+  --accent: #0f766e;
+  --accent-deep: #0b5a54;
+  --accent-soft: #d9f0eb;
+  --ink: #1a2e28;
+  --highlight: #f4d35e;
+  --amber: #d97706;
+  --amber-soft: #fff7e8;
+  --danger: #c2410c;
+  --surface: rgba(255, 255, 255, 0.72);
+  --mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: var(--font-display), Georgia, serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 10% -10%, #c8ebe3 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 95% 10%, #f7e8b0 0%, transparent 45%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, #d7e8df 0%, transparent 50%),
+    linear-gradient(180deg, #f7faf8 0%, #eef5f1 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  background-size: 180px;
+  mix-blend-mode: soft-light;
+}
+
+.app-root {
+  position: relative;
+  z-index: 1;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-value {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes float-a {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(-2deg);
+  }
+}
+
+@keyframes float-b {
+  0%,
+  100% {
+    transform: translateY(0) rotate(8deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(4deg);
+  }
+}
+
+@keyframes dash-spin {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-float-a {
+  animation: float-a 7s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: float-b 8.5s ease-in-out infinite;
+}
+
+.animate-rise {
+  animation: rise-in 0.55s ease-out both;
+}
+
+.animate-message {
+  animation: message-in 0.35s ease-out both;
+}
+
+.dash-ring {
+  stroke-dasharray: 6 8;
+  animation: dash-spin 1.2s linear infinite;
+}
+
+.pulse-ring {
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+
+.upload-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.upload-shell::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 1.75rem;
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.35), rgba(244, 211, 94, 0.35), rgba(15, 118, 110, 0.15));
+  z-index: -1;
+  opacity: 0.55;
+  transition: opacity 0.25s ease;
+}
+
+.upload-shell:hover::after,
+.upload-shell.is-active::after {
+  opacity: 1;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

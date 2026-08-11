@@ -1,0 +1,41 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLAMAPARSE_API_KEY: ${LLAMAPARSE_API_KEY:-}
+      ENABLE_LLAMAPARSE_FALLBACK: ${ENABLE_LLAMAPARSE_FALLBACK:-false}
+      USE_EMBEDDED_CHROMA: "true"
+      CHROMA_PERSIST_DIR: /app/data/chroma
+      SQLITE_PATH: /app/data/app.db
+      UPLOADS_DIR: /app/data/uploads
+      PARSED_DIR: /app/data/parsed
+      CORS_ORIGINS: '["http://localhost:3000","http://127.0.0.1:3000"]'
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/app:/app/app
+    restart: unless-stopped
+
+  chroma:
+    image: chromadb/chroma:0.5.23
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./chroma_data:/chroma/chroma
+    profiles:
+      - remote-chroma
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      - backend
+    restart: unless-stopped

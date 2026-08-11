@@ -1,0 +1,39 @@
+fastapi>=0.115
+uvicorn[standard]>=0.34
+python-multipart>=0.0.20
+pydantic>=2.10
+pydantic-settings>=2.7
+sqlmodel>=0.0.22
+aiosqlite>=0.20
+httpx>=0.28
+anthropic>=0.42
+google-generativeai>=0.8
+chromadb>=0.5
+sentence-transformers>=3.3
+numpy>=1.26
+tiktoken>=0.8
+python-dotenv>=1.0
+aiofiles>=24.1
+Pillow>=11.0
+pypdf>=5.1
+ragas>=0.2.9
+datasets>=3.2
+pytest>=8.3
+pytest-asyncio>=0.25
+# Docling — primary parser (self-hosted)
+docling>=2.15
+# LlamaParse fallback (optional, feature-flagged via ENABLE_LLAMAPARSE_FALLBACK)
+llama-parse>=0.5
+# OCR for scanned PDFs / photographed documents (required for multimodal image support)
+pytesseract>=0.3.13
+pypdfium2>=5.12
+# PaddleOCR (optional, heavier alternative OCR backend; graceful fallback to pytesseract if missing)
+# paddlepaddle / paddleocr installed separately if needed
+# BM25 sparse retrieval (hybrid search)
+rank-bm25>=0.2.2
+# Agentic RAG: tool-calling agent + LLM bindings
+langchain>=1.0
+langchain-core>=1.0
+langgraph>=1.0
+langchain-google-genai>=4.0
+langchain-anthropic>=1.0
