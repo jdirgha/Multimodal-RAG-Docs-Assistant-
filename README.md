@@ -304,13 +304,6 @@ frontend/src/
   lib/         API client and shared types
 ```
 
-## Limitations
-
-- Single local user. There is no authentication and no multi-user separation.
-- Everything is stored unencrypted under `backend/data/`.
-- OCR quality on photographed documents depends entirely on Tesseract.
-- Citations are computed and returned by the API but not shown in the UI.
-- Answers render as plain text, so tables in a reply lose their structure.
 
 ## License
 
